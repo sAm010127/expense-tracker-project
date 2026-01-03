@@ -1,0 +1,43 @@
+import { useState } from "react";
+import TextInput from "./TextInput";
+import SelectInput from "./SelectInput";
+const CATEGORIES = ["Food", "Transport", "Bills", "Shopping", "Other"];
+
+const AddExpense = () => {
+  const [title, setTitle] = useState("");
+  const [amount, setAmount] = useState("");
+  const [category, setCategory] = useState(CATEGORIES[0]);
+
+  return (
+    <div className="border-2 border-slate px-7 py-8 w-full bg-gray-800 rounded-lg drop-shadow-2xl">
+      <h3 className="text-white text-2xl font-semibold pb-5">Add Expense</h3>
+      <div className="grid grid-cols-3 gap-5">
+        <TextInput value={title} onChange={setTitle} label={"Title"} />
+        <TextInput value={amount} onChange={setAmount} label={"Amount"} />
+        <div>
+          <SelectInput
+            value={category}
+            onChange={setCategory}
+            options={CATEGORIES}
+          />
+        </div>
+      </div>
+      <div className="mt-4 space-x-2">
+        <button
+          className="text-white px-5 py-2.5 border rounded-lg"
+          type="button"
+        >
+          Add
+        </button>
+        <button
+          className="text-white px-5 py-2.5 border rounded-lg"
+          type="reset"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default AddExpense;
