@@ -3,10 +3,30 @@ import TextInput from "./TextInput";
 import SelectInput from "./SelectInput";
 const CATEGORIES = ["Food", "Transport", "Bills", "Shopping", "Other"];
 
-const AddExpense = () => {
+const AddExpense = ({onAddExpense}) => {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState(CATEGORIES[0]);
+  const [error, setError] = useState("")
+
+  const submit = ()=>{
+    setError("")
+    const cleanTitle = title.trim();
+    const numberAmount = Number(amount);
+
+    if(!cleanTitle){
+      return setError("Title is required");
+    }
+    if(!Number.isFinite(numberAmount) || numberAmount < 0){
+      return setError("Amount must be > 0");
+    }
+
+    onAddExpense({title: cleanTitle, amount: numberAmount, category})
+
+    setTitle("")
+    setAmount("")
+    setCategory(CATEGORIES[0]);
+  }
 
   return (
     <div className="border-2 border-slate px-7 py-8 w-full bg-gray-800 rounded-lg drop-shadow-2xl">
@@ -26,6 +46,7 @@ const AddExpense = () => {
         <button
           className="text-white px-5 py-2.5 border rounded-lg"
           type="button"
+          onClick={submit}
         >
           Add
         </button>
@@ -36,6 +57,7 @@ const AddExpense = () => {
           Reset
         </button>
       </div>
+      {error ? <p>{error}</p> : null}
     </div>
   );
 };

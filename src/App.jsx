@@ -11,6 +11,11 @@ const App = () => {
     return `${Date.now()} - ${Math.random().toString(16).slice(2)}`
   }
 
+  function handleAddExpense (data){
+    const newExpense = {id: createID, ...data};
+    setExpenses((prev) => [newExpense, ...prev])
+  }
+
   const [expenses, setExpenses] = useState([
     {id: createID(), title: "Jacket", amount: 150, category: "Shopping"},
     {id: createID(), title: "Food", amount: 20, category: "Bills"},
@@ -24,7 +29,7 @@ const App = () => {
       </header>
 
       <section className="w-full">
-        <AddExpense />
+        <AddExpense onAddExpense={handleAddExpense} />
       </section>
 
       <section className="w-full p-5 px-7 mt-5 border-2 rounded-lg shadow-2xl">
